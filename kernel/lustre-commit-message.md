@@ -12,12 +12,14 @@ The subject line has three parts:
     LU-XXXXX subsystem: short imperative summary
 
 1. **Ticket: `LU-XXXXX`** must be present as the first token.
-   - Verify the ticket actually exists and is the right one. The LU project on
-     jira.whamcloud.com is public and queryable without auth:
+   - Verify the ticket actually exists and is the right one. You have no
+     network. Read the ticket only with the `jira` CLI. Never use curl. It
+     reads LU keys on jira.whamcloud.com and EX keys on DDN's Jira:
 
-         curl -s "https://jira.whamcloud.com/rest/api/2/issue/LU-XXXXX?fields=summary,status,issuetype"
+         jira get LU-XXXXX --comments 5
 
-     - HTTP 404 / `errorMessages` => the ticket does not exist. Flag it.
+     - A "not found" (404) answer => the ticket does not exist. Flag it. Any
+       other error is no evidence: skip this check and say so.
      - Compare the JIRA `summary` and the patch's actual change. If the ticket
        is about something unrelated to the diff (e.g. ticket is a quota bug but
        the patch changes the LNet socklnd), question whether the ticket number
