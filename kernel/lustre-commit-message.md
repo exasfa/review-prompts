@@ -13,13 +13,17 @@ The subject line has three parts:
 
 1. **Ticket: `LU-XXXXX`** must be present as the first token.
    - Verify the ticket actually exists and is the right one. You have no
-     network. Read the ticket only with the `jira` CLI. Never use curl. It
-     reads LU keys on jira.whamcloud.com and EX keys on DDN's Jira:
+     network. Read the ticket only with the `jira` CLI. Never use curl. The
+     CLI sends EX and DDN keys to DDN's Jira, and every other key to
+     jira.whamcloud.com:
 
          jira get LU-XXXXX --comments 5
 
-     - A "not found" (404) answer => the ticket does not exist. Flag it. Any
-       other error is no evidence: skip this check and say so.
+     - A "not found" (404) answer => the ticket does not exist on the Jira
+       that the CLI chose. Flag it only for an LU, LUDOC, EX, or DDN key. For
+       any other project key, ask whether the key is right; do not call the
+       ticket missing. Any other error is no evidence: skip this check and
+       say so.
      - Compare the JIRA `summary` and the patch's actual change. If the ticket
        is about something unrelated to the diff (e.g. ticket is a quota bug but
        the patch changes the LNet socklnd), question whether the ticket number
